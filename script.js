@@ -7,12 +7,12 @@ const CONFIG = {
   girlfriendName: "Ananya",
   expectedNickname: "bujji",
   heroSlides: [
-    "photos/station.jpg",
-    "photos/festive1.jpg",
-    "photos/swing.jpg",
-    "photos/hike.jpg",
-    "photos/blended_couple.jpg",
-    "photos/festive2.jpg"
+    "station.jpg",
+    "festive1.jpg",
+    "swing.jpg",
+    "hike.jpg",
+    "blended_couple.jpg",
+    "festive2.jpg"
   ],
   gifts: {
     1: {
@@ -38,43 +38,43 @@ const CONFIG = {
         <div class="mini-gallery">
           <div class="mini-polaroid">
             <div class="photo-placeholder">
-              <img class="photo-blur-bg" src="photos/festive1.jpg" alt="" aria-hidden="true" />
-              <img src="photos/festive1.jpg" alt="Garba Date Night" />
+              <img class="photo-blur-bg" src="festive1.jpg" alt="" aria-hidden="true" />
+              <img src="festive1.jpg" alt="Garba Date Night" />
             </div>
             <span>Garba Date Night ✨</span>
           </div>
           <div class="mini-polaroid">
             <div class="photo-placeholder">
-              <img class="photo-blur-bg" src="photos/station.jpg" alt="" aria-hidden="true" />
-              <img src="photos/station.jpg" alt="Railway Station" />
+              <img class="photo-blur-bg" src="station.jpg" alt="" aria-hidden="true" />
+              <img src="station.jpg" alt="Railway Station" />
             </div>
             <span>Railway Station 🚆</span>
           </div>
           <div class="mini-polaroid">
             <div class="photo-placeholder">
-              <img class="photo-blur-bg" src="photos/hike.jpg" alt="" aria-hidden="true" />
-              <img src="photos/hike.jpg" alt="Trek Date" />
+              <img class="photo-blur-bg" src="hike.jpg" alt="" aria-hidden="true" />
+              <img src="hike.jpg" alt="Trek Date" />
             </div>
             <span>Trek Date 🥾⛰️</span>
           </div>
           <div class="mini-polaroid">
             <div class="photo-placeholder">
-              <img class="photo-blur-bg" src="photos/swing.jpg" alt="" aria-hidden="true" />
-              <img src="photos/swing.jpg" alt="Adventurous Park Date" />
+              <img class="photo-blur-bg" src="swing.jpg" alt="" aria-hidden="true" />
+              <img src="swing.jpg" alt="Adventurous Park Date" />
             </div>
             <span>Adventurous Park Date 🎢</span>
           </div>
           <div class="mini-polaroid">
             <div class="photo-placeholder">
-              <img class="photo-blur-bg" src="photos/blended_couple.jpg" alt="" aria-hidden="true" />
-              <img src="photos/blended_couple.jpg" alt="Cafe Date" />
+              <img class="photo-blur-bg" src="blended_couple.jpg" alt="" aria-hidden="true" />
+              <img src="blended_couple.jpg" alt="Cafe Date" />
             </div>
             <span>Cafe Date ☕🌿</span>
           </div>
           <div class="mini-polaroid">
             <div class="photo-placeholder">
-              <img class="photo-blur-bg" src="photos/videocall_combined.jpg" alt="" aria-hidden="true" onerror="this.src='photos/videocall.jpg'" />
-              <img src="photos/videocall_combined.jpg" alt="Video Call Nights" onerror="this.src='photos/videocall.jpg'" />
+              <img class="photo-blur-bg" src="videocall_combined.jpg" alt="" aria-hidden="true" onerror="this.src='videocall.jpg'" />
+              <img src="videocall_combined.jpg" alt="Video Call Nights" onerror="this.src='videocall.jpg'" />
             </div>
             <span>Video Call Nights 📱🌙</span>
           </div>
@@ -214,39 +214,39 @@ const DILEMMAS = [
 
 const MEMORIES = [
   {
-    img: "photos/festive1.jpg",
+    img: "festive1.jpg",
     date: "Garba Date Night ✨",
     title: "Dressed Up & Glowing Together 💗",
     caption: "Lights, music, and you looking at me the way you always do — one of my favorite nights."
   },
   {
-    img: "photos/hike.jpg",
+    img: "hike.jpg",
     date: "Trek Date • June 1, 2026",
     title: "My Arm on Your Shoulder 🥾⛰️",
     caption: "From May 28 to our June 1 family trip proposal — leaning on you has been my favorite habit ever since."
   },
   {
-    img: "photos/station.jpg",
+    img: "station.jpg",
     date: "Railway Station 🚆",
     title: "Before My Office Train",
     caption: "Resting on your shoulder at the station — turning ordinary morning goodbyes into my safest moments."
   },
   {
-    img: "photos/swing.jpg",
+    img: "swing.jpg",
     date: "Adventurous Park Date 🎢",
     title: "Thrill Meets Comfort",
     caption: "My adventurous Bujji pulling me up into the sky while I pretend not to scream!"
   },
   {
-    img: "photos/blended_couple.jpg",
-    fallbackImg: "photos/festive2.jpg",
+    img: "blended_couple.jpg",
+    fallbackImg: "festive2.jpg",
     date: "Cafe Date ☕🌿",
     title: "Our Solo Pics, Blended Into One",
     caption: "Even our individual cafe-date photos belong side by side in our little fantasy world of happiness."
   },
   {
-    img: "photos/videocall_combined.jpg",
-    fallbackImg: "photos/videocall.jpg",
+    img: "videocall_combined.jpg",
+    fallbackImg: "videocall.jpg",
     date: "Video Call Nights 📱🌙",
     title: "Missing Each Other Late at Night",
     caption: "Staring into each other's eyes on video call, cringe flirting, and refusing to hang up first."
@@ -314,8 +314,8 @@ function initHeroReel() {
     img.alt = "Tejas and Ananya memory";
     img.className = "reel-slide";
     img.onerror = () => {
-      img.src = "photos/festive2.jpg";
-      bg.src = "photos/festive2.jpg";
+      img.src = "festive2.jpg";
+      bg.src = "festive2.jpg";
     };
 
     wrap.append(bg, img);
