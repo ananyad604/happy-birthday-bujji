@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little World Made Just for You 🎂💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated Pink & Starry Background -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="nebula nebula-1" aria-hidden="true"></div>
+  <div class="nebula nebula-2" aria-hidden="true"></div>
+  <div class="nebula nebula-3" aria-hidden="true"></div>
+
+  <!-- Confetti & Floating Hearts Layer -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="hearts-layer" aria-hidden="true"></div>
+
+  <!-- Top Floating Controls -->
+  <header class="top-bar">
+    <div class="progress-wrap" id="progress-wrap" hidden>
+      <div class="progress-meta">
+        <span id="stage-label">Chapter 1 of 10</span>
+        <span id="progress-percent">10%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <button
+      id="music-toggle"
+      class="music-btn"
+      type="button"
+      aria-label="Toggle background music"
+      title="Play/Pause romantic music box"
+    >
+      <span class="music-icon" id="music-icon">🎵</span>
+      <span class="music-text" id="music-text">Play Music</span>
+    </button>
+  </header>
+
+  <!-- Main Interactive Story Container -->
+  <main class="app-shell">
+    <!-- STAGE 1: Welcome Page -->
+    <section class="stage active" id="stage-1" data-stage="1">
+      <div class="glass-card hero-card hero-split">
+        <div class="hero-media-col">
+          <!-- Dreamy Video-Style Photo Blend Reel (uncropped dual-layer) -->
+          <div class="hero-reel" id="hero-reel" aria-label="Our favorite moments photo reel">
+            <div class="reel-vignette"></div>
+            <div class="reel-caption">Tejas &amp; Ananya • Our Little Fantasy World 💗</div>
+          </div>
+        </div>
+
+        <div class="hero-content-col">
+          <div class="floating-badge">💌 A Secret Surprise • Jan 6, 2005</div>
+          <h1 class="script-title">Hey, <span class="bf-name">Tejas</span>!</h1>
+          <p class="age-tease-pill">From your slightly older &amp; wiser girlfriend (Nov 22, 2004 😌✨)</p>
+
+          <p class="lead-text">
+            I made a little starry world just for you, <span class="pet-name">Bujji</span>.
+          </p>
+          <p class="sub-text">
+            Before you step inside, I have one very serious question.
+          </p>
+          <div class="question-box">
+            <p class="big-question">Are you ready for your birthday surprise? 🥹❤️</p>
+          </div>
+
+          <div class="welcome-actions" id="welcome-actions">
+            <button class="btn btn-primary btn-glow" id="btn-yes" type="button">
+              💖 YESSS BUJJIII!
+            </button>
+            <button class="btn btn-ghost runaway-btn" id="btn-no" type="button">
+              🙄 No, I'm not interested
+            </button>
+          </div>
+          <p class="tease-text" id="no-tease" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: Birthday Celebration & Interactive Cake -->
+    <section class="stage" id="stage-2" data-stage="2">
+      <div class="glass-card">
+        <div class="floating-badge">🎂 Happy Birthday Tejas</div>
+        <h2 class="celebration-title">
+          HAPPYYYY BIRTHDAYYYY MY BUJJIII! ❤️🎂
+        </h2>
+        <p class="lead-text">
+          Another year of you being my favorite person, my railway-station angel, and my partner in cringe flirting.
+        </p>
+        <p class="sub-text">
+          Even if I'm technically older than you (Nov 22 &gt; Jan 6 😜), you take care of me like nobody else ever could. 🥹💗
+        </p>
+
+        <div class="cake-stage">
+          <p class="instruction-pill" id="cake-instruction">
+            ✨ Tap all 5 candles to blow them out &amp; unlock your next surprise!
+          </p>
+
+          <div class="cake-wrapper" id="cake-wrapper">
+            <div class="candles-row" id="candles-row">
+              <button class="candle" type="button" data-candle="1" aria-label="Blow out candle 1">
+                <span class="flame"></span>
+                <span class="smoke">💨</span>
+              </button>
+              <button class="candle" type="button" data-candle="2" aria-label="Blow out candle 2">
+                <span class="flame"></span>
+                <span class="smoke">💨</span>
+              </button>
+              <button class="candle" type="button" data-candle="3" aria-label="Blow out candle 3">
+                <span class="flame"></span>
+                <span class="smoke">💨</span>
+              </button>
+              <button class="candle" type="button" data-candle="4" aria-label="Blow out candle 4">
+                <span class="flame"></span>
+                <span class="smoke">💨</span>
+              </button>
+              <button class="candle" type="button" data-candle="5" aria-label="Blow out candle 5">
+                <span class="flame"></span>
+                <span class="smoke">💨</span>
+              </button>
+            </div>
+            <div class="cake-top-icing">
+              <span class="drip"></span><span class="drip"></span><span class="drip"></span><span class="drip"></span><span class="drip"></span>
+            </div>
+            <div class="cake-tier-top">
+              <span class="cake-tag">HBD 💗</span>
+            </div>
+            <div class="cake-tier-bottom"></div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <button class="btn btn-primary" id="cake-next-btn" type="button" disabled>
+            Blow out all candles first 🕯️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: "How Well Do You Know Your Girlfriend?" Quiz -->
+    <section class="stage" id="stage-3" data-stage="3">
+      <div class="glass-card">
+        <div class="floating-badge">💌 Couple Quiz</div>
+        <h2 class="section-title">How Well Do You Know Your Girlfriend? 😭💗</h2>
+        <p class="sub-text" id="quiz-progress-text">Question 1 of 7 — choose wisely, your life depends on it 👀</p>
+
+        <div class="quiz-box" id="quiz-box">
+          <h3 class="quiz-question" id="quiz-question"></h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        </div>
+
+        <div class="stage-footer">
+          <button class="btn btn-primary" id="quiz-next-btn" type="button" hidden>
+            Next Question ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: Choose Your Birthday Gift -->
+    <section class="stage" id="stage-4" data-stage="4">
+      <div class="glass-card">
+        <div class="floating-badge">🎁 Surprise Gifts</div>
+        <h2 class="section-title">Choose Your Birthday Gift 🎀</h2>
+        <p class="sub-text">Tap each mysterious gift box to open it! (Yes, you get all three because you're spoiled 😌)</p>
+
+        <div class="gifts-grid">
+          <button class="gift-box" type="button" data-gift="1">
+            <div class="gift-lid">🎀</div>
+            <div class="gift-body">🎁</div>
+            <span class="gift-label">Box 1: Secret Letter</span>
+          </button>
+
+          <button class="gift-box" type="button" data-gift="2">
+            <div class="gift-lid">🎀</div>
+            <div class="gift-body">🎁</div>
+            <span class="gift-label">Box 2: Cutest Pictures</span>
+          </button>
+
+          <button class="gift-box" type="button" data-gift="3">
+            <div class="gift-lid">🎀</div>
+            <div class="gift-body">🎁</div>
+            <span class="gift-label">Box 3: Birthday Promise</span>
+          </button>
+        </div>
+
+        <div class="gift-reveal-panel" id="gift-reveal-panel" hidden>
+          <h3 id="gift-reveal-title"></h3>
+          <div id="gift-reveal-content"></div>
+        </div>
+
+        <div class="stage-footer">
+          <button class="btn btn-primary" id="gifts-next-btn" type="button" disabled>
+            Open at least 1 gift to continue 🎁
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: "What Would You Choose?" Couple Edition -->
+    <section class="stage" id="stage-5" data-stage="5">
+      <div class="glass-card">
+        <div class="floating-badge">💕 Romantic Dilemmas</div>
+        <h2 class="section-title">What Would You Choose? 🥹✨</h2>
+        <p class="sub-text" id="dilemma-subtitle">Pick your favorite vibe for us!</p>
+
+        <div class="dilemma-container" id="dilemma-container">
+          <h3 class="quiz-question" id="dilemma-question"></h3>
+          <div class="dilemma-cards" id="dilemma-options"></div>
+        </div>
+
+        <div class="dilemma-final" id="dilemma-final" hidden>
+          <div class="heart-pulse">❤️</div>
+          <p class="romantic-quote">
+            "Whatever you choose, every moment is special when it's with you. ❤️"
+          </p>
+        </div>
+
+        <div class="stage-footer">
+          <button class="btn btn-primary" id="dilemma-next-btn" type="button" hidden>
+            Walk Down Memory Lane 📸
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 6: Our Little Memory Lane -->
+    <section class="stage" id="stage-6" data-stage="6">
+      <div class="glass-card wide-card">
+        <div class="floating-badge">📸 Memory Lane</div>
+        <h2 class="section-title">Our Little Love Story 💗</h2>
+        <p class="sub-text">Every chapter with you is my favorite chapter.</p>
+
+        <div class="timeline" id="memory-timeline"></div>
+
+        <div class="stage-footer">
+          <button class="btn btn-primary" id="memory-next-btn" type="button">
+            Spin the Love Wheel 🎡
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 7: Spin the Love Wheel -->
+    <section class="stage" id="stage-7" data-stage="7">
+      <div class="glass-card">
+        <div class="floating-badge">🎡 Lucky in Love</div>
+        <h2 class="section-title">Spin the Love Wheel! 💖</h2>
+        <p class="sub-text">Give it a spin to claim your birthday prize (screenshot it so I can't deny it 😂).</p>
+
+        <div class="wheel-area">
+          <div class="wheel-pointer" aria-hidden="true">▼</div>
+          <canvas id="love-wheel" width="320" height="320"></canvas>
+        </div>
+
+        <button class="btn btn-primary btn-glow" id="spin-btn" type="button">
+          ✨ Spin the Wheel!
+        </button>
+
+        <div class="wheel-result" id="wheel-result" hidden></div>
+
+        <div class="stage-footer">
+          <button class="btn btn-secondary" id="wheel-next-btn" type="button" disabled>
+            Spin first to unlock next surprise 🎡
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 8: Unlock My Secret Message -->
+    <section class="stage" id="stage-8" data-stage="8">
+      <div class="glass-card">
+        <div class="floating-badge">🔐 Top Secret</div>
+        <h2 class="section-title">Unlock My Secret Message 💌</h2>
+        <p class="sub-text">
+          "There's something I've been wanting to tell you..."
+        </p>
+
+        <form id="unlock-form" class="unlock-form" novalidate>
+          <div class="input-group">
+            <label for="q-nickname">1. What's my favorite pet name for you? 🥺</label>
+            <input type="text" id="q-nickname" placeholder="e.g. Bujji..." required />
+          </div>
+
+          <div class="input-group">
+            <label for="q-meet">2. Where do we mostly meet when you drop me for office? 🚆</label>
+            <input type="text" id="q-meet" placeholder="e.g. Railway station..." required />
+          </div>
+
+          <div class="input-group">
+            <label for="q-date">3. When did you propose to me on our family trip? 💍</label>
+            <input type="text" id="q-date" placeholder="e.g. June 1..." required />
+          </div>
+
+          <p class="hint-text" id="unlock-hint"></p>
+
+          <button class="btn btn-primary btn-glow" type="submit">
+            🔓 Unlock Secret Message
+          </button>
+        </form>
+
+        <div class="secret-letter" id="secret-letter" hidden>
+          <div class="wax-seal">💗</div>
+          <h3>For Your Eyes Only, <span class="bf-name">My Love</span></h3>
+          <p id="secret-letter-body"></p>
+        </div>
+
+        <div class="stage-footer">
+          <button class="btn btn-primary" id="secret-next-btn" type="button" hidden>
+            See Our Future Bucket List 🌙
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 9: Our Future Bucket List -->
+    <section class="stage" id="stage-9" data-stage="9">
+      <div class="glass-card">
+        <div class="floating-badge">🌙 Forever &amp; Always</div>
+        <h2 class="section-title">Our Future Bucket List ✨</h2>
+        <p class="sub-text">Check off what you're excited for, and add your own dream date ideas!</p>
+
+        <ul class="bucket-list" id="bucket-list"></ul>
+
+        <form class="bucket-add-form" id="bucket-add-form">
+          <input
+            type="text"
+            id="bucket-input"
+            placeholder="Add your own dream date idea... 💭"
+            maxlength="80"
+          />
+          <button class="btn btn-secondary" type="submit">+ Add</button>
+        </form>
+
+        <div class="stage-footer">
+          <button class="btn btn-primary btn-glow" id="bucket-next-btn" type="button">
+            One Last Thing... 🥹🌌
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 10: Final Starry Night Page -->
+    <section class="stage" id="stage-10" data-stage="10">
+      <div class="glass-card starry-final-card">
+        <div class="floating-badge">🌌 One Last Thing...</div>
+        <div class="final-lines" id="final-lines">
+          <p class="fade-line">In a world full of billions of people...</p>
+          <p class="fade-line">Somehow, I found you.</p>
+          <p class="fade-line">And if I could choose again...</p>
+          <p class="fade-line">In every lifetime...</p>
+          <p class="fade-line">In every universe...</p>
+          <p class="fade-line highlight-line">I'd still choose you. ❤️</p>
+          <p class="fade-line script-line">Happy Birthday, My Favorite Person. 🎂</p>
+          <p class="fade-line">Love you infinitely. ♾️💗</p>
+        </div>
+
+        <button class="btn btn-primary btn-glow final-btn" id="final-surprise-btn" type="button">
+          Click here for one last surprise 💋
+        </button>
+
+        <p class="final-toast" id="final-toast" aria-live="polite"></p>
+
+        <div class="stage-footer">
+          <button class="btn btn-ghost" id="replay-btn" type="button">
+            🔄 Replay Our Story
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
